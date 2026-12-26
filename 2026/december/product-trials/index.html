@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- © 2026 Sriram G S. All rights reserved. Unauthorized copying, cloning or redistribution is prohibited. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Trial (December) | Sriram G S</title>
+<link rel="icon" type="image/svg+xml" href="/gsa/favicon.svg">
+<link rel="apple-touch-icon" href="/gsa/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gsa/assets/style.css">
+<link rel="stylesheet" href="/gsa/assets/generator.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body data-base="/gsa/2026/december/" data-session="game-on">
+<header><div class="badge" role="img" aria-label="Google colours"><i></i><i></i><i></i><i></i></div><p>Google Student Ambassador Program</p><div class="gbar"></div></header>
+<main class="wide">
+<div class="intro">
+  <h1>Certificate of Participation Generator</h1>
+  
+  <p class="lead">Create your Certificate of Participation for a Google Student Ambassador session. Enter your name exactly as it should be printed, then download or print your certificate.</p>
+  <ol class="steps" id="steps" aria-label="How it works">
+    <li data-step="1"><span class="n" aria-hidden="true">1</span>Select Your Session</li>
+    <li data-step="2"><span class="n" aria-hidden="true">2</span>Enter Your Name</li>
+    <li data-step="3"><span class="n" aria-hidden="true">3</span>Download or Print</li>
+  </ol>
+</div>
+<!-- Step 1: session picker (shown on load) -->
+<section class="picker" id="picker" aria-labelledby="pickerTitle">
+  <h2 id="pickerTitle">Select Your Session</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- Step 2: generator -->
+<div id="app" hidden>
+  <nav class="sessionbar" aria-label="Session navigation">
+    <button class="ghost" id="back" type="button">&larr; All Sessions</button>
+    <div class="seg" id="seg" role="group" aria-label="Switch session"></div>
+  </nav>
+  <div class="session-title">
+    <h2 id="sessionTitle" tabindex="-1"></h2>
+    <p id="sessionDate"></p>
+  </div>
+  <div class="genmain">
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>Your Details</legend>
+        <label for="name">Full Name</label>
+        <input id="name" type="text" maxlength="60" placeholder="Enter your full name" autocomplete="name">
+      </fieldset>
+      <div class="locked"><h3>Event Details</h3><dl id="locked"></dl></div>
+      <p class="lockmsg" role="status" hidden>🔒 Locked. Product Trial certificates are not open yet.</p>
+      <div class="actions">
+        <button class="primary" id="pdf" type="button" disabled>Download PDF</button>
+        <button class="secondary" id="png" type="button" disabled>Download PNG</button>
+        <button class="secondary" id="print" type="button" disabled>Print</button>
+      </div>
+      <p class="notice">Please check the spelling of your name carefully before downloading. If any event details need correction, contact <a href="mailto:gssriram9050@gmail.com">gssriram9050@gmail.com</a>.</p>
+    </form>
+    <section class="stage" aria-label="Certificate preview">
+      <canvas id="c" width="2576" height="1858" role="img" aria-label="Certificate preview"></canvas>
+    </section>
+  </div>
+</div>
+
+
+</main>
+<div id="printSheet" aria-hidden="true"><img id="printImg" alt=""></div>
+<footer><div class="gbar"></div><p><b>Sriram G S · GID: 14440 · KCE</b></p>
+<nav><a href="mailto:gssriram9050@gmail.com">Mail</a><a href="https://www.linkedin.com/in/gssriramofficial" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://gssriram.is-a.dev" target="_blank" rel="noopener noreferrer">gssriram.is-a.dev</a></nav>
+<p>© 2026 Sriram G S. All rights reserved.</p></footer>
+<script src="/gsa/2026/december/sessions.js"></script>
+<script src="/gsa/assets/generator.js"></script>
+</body>
+</html>
