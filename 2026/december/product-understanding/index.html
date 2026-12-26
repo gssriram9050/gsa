@@ -32,6 +32,14 @@
 </section>
 
 <!-- Step 2: generator -->
+<div class="gate" id="ambBox">
+  <div class="panel" style="margin:0">
+    <h2>Ambassador Details</h2>
+    <div class="row"><span>Name: <span id="ambName">Sriram G S</span></span><button class="btn" type="button" data-copy="ambName" aria-label="Copy Name">Copy</button></div>
+    <div class="row"><span>Email: <span id="ambEmail">gssriram9050@gmail.com</span></span><button class="btn" type="button" data-copy="ambEmail" aria-label="Copy Email">Copy</button></div>
+    <div class="row"><span>GID: <span id="ambGID">14440</span></span><button class="btn" type="button" data-copy="ambGID" aria-label="Copy GID">Copy</button></div>
+  </div>
+</div>
 <section class="gate" id="gate" aria-label="Complete these steps first">
   <div class="panel step" id="preBox"><h2>Step 1: Pre-Survey</h2><p class="muted" id="preNote"></p><a id="preLink" class="btn" target="_blank" rel="noopener noreferrer">Open Pre-Survey</a></div>
   <div class="panel step" id="postBox"><h2>Step 2: Post-Survey</h2><p class="muted" id="postNote"></p><a id="postLink" class="btn" target="_blank" rel="noopener noreferrer">Open Post-Survey</a></div>
@@ -85,5 +93,17 @@
 <script src="/gsa/2026/december/config.js"></script>
 <script src="/gsa/assets/gate.js"></script>
 <script src="/gsa/assets/generator.js"></script>
+<script>
+document.querySelectorAll("#ambBox [data-copy]").forEach(btn => btn.onclick = () => {
+  const el = document.getElementById(btn.dataset.copy);
+  const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = "Copy", 2000); };
+  const manual = () => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    getSelection().removeAllRanges(); getSelection().addRange(r);
+    done(document.execCommand("copy") ? "Copied" : "Press and hold to copy");
+  };
+  navigator.clipboard ? navigator.clipboard.writeText(el.textContent).then(() => done("Copied"), manual) : manual();
+});
+</script>
 </body>
 </html>
