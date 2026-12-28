@@ -91,7 +91,7 @@
 <p>© 2026 Sriram G S. All rights reserved.</p></footer>
 <script src="/gsa/2026/december/sessions.js"></script>
 <script>
-/* Product Trial session details: same template and placement map as Product Understanding. */
+/* Product Trial: existing template, with only the name and date overlaid. */
 (() => {
   const ref = SESSIONS["product-understanding"];
   Object.assign(SESSIONS["game-on"], {
@@ -100,7 +100,6 @@
     sub: "Product Trial",
     dateLabel: "28 Dec 2026",
     filePrefix: ref.filePrefix,
-    template: ref.template,
     locked: {...ref.locked, activity: "Product Trial", initiative: "Product Trial", date: "28 Dec 2026"},
     summary: [
       ["Event", "Product Trial"],
@@ -109,7 +108,7 @@
       ["Initiative", "Product Trial"],
       ["Authorized Signatory", "Sriram G S · GID: 14440"]
     ],
-    fields: ref.fields
+    fields: {name: SESSIONS["game-on"].fields.name, date: SESSIONS["game-on"].fields.date}
   });
 })();
 window.DEC_CONFIG = {
