@@ -91,7 +91,7 @@
 <p>© 2026 Sriram G S. All rights reserved.</p></footer>
 <script src="/gsa/2026/december/sessions.js"></script>
 <script>
-/* Product Trial: existing template, with only the name and date overlaid. */
+/* Product Trial: existing template, with the name, date and signature block overlaid. */
 (() => {
   const ref = SESSIONS["product-understanding"];
   Object.assign(SESSIONS["game-on"], {
@@ -108,7 +108,7 @@
       ["Initiative", "Product Trial"],
       ["Authorized Signatory", "Sriram G S · GID: 14440"]
     ],
-    fields: {name: SESSIONS["game-on"].fields.name, date: SESSIONS["game-on"].fields.date}
+    fields: SESSIONS["game-on"].fields
   });
 })();
 window.DEC_CONFIG = {
