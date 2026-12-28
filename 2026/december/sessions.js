@@ -53,24 +53,24 @@ const SESSIONS = {
   },
 
   "game-on": {
-    isLocked:   true,   // set to false to open Product Trial
+    isLocked:   false,  // Product Trial is open
     tab:        "Product Trial",
     eyebrow:    "Session 2",
     accent:     "#34A853",
     title:      "Product Trial",
     sub:        "My 2027: Make It Happen Night",
-    dateLabel:  "Date to be confirmed",
+    dateLabel:  "28 Dec 2026",
     filePrefix: "GSA_Certificate_My_2027",
     template:   "/gsa/assets/tpl-product-trial.png",
     locked: {
-      date:      "",   // December date, for example "DD Dec 2026",
+      date:      "28 Dec 2026",
       signature: SIGN_OFF.signature,
       sigName:   SIGN_OFF.sigName,
       sigId:     SIGN_OFF.sigId
     },
     summary: [
       ["Event", "My 2027: Make It Happen Night"],
-      ["Date", "To be confirmed"],
+      ["Date", "28 Dec 2026"],
       ["Authorized Signatory", "Sriram G S · GID: 14440"]
     ],
     fields: {
