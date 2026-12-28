@@ -32,6 +32,26 @@
 </section>
 
 <!-- Step 2: generator -->
+<div class="gate" id="ambBox">
+  <div class="panel" style="margin:0">
+    <h2>Ambassador Details</h2>
+    <div class="row"><span>Name: <span id="ambName">Sriram G S</span></span><button class="btn" type="button" data-copy="ambName" aria-label="Copy Name">Copy</button></div>
+    <div class="row"><span>Email: <span id="ambEmail">gssriram9050@gmail.com</span></span><button class="btn" type="button" data-copy="ambEmail" aria-label="Copy Email">Copy</button></div>
+    <div class="row"><span>GID: <span id="ambGID">14440</span></span><button class="btn" type="button" data-copy="ambGID" aria-label="Copy GID">Copy</button></div>
+  </div>
+</div>
+<section class="gate" id="gate" aria-label="Complete these steps first">
+  <div class="panel step" id="preBox"><h2>Step 1: Product Trial Survey</h2><p class="muted" id="preNote"></p><a id="preLink" class="btn" target="_blank" rel="noopener noreferrer">Open Product Trial Survey</a></div>
+  <div class="panel step" id="postBox"><h2>Step 2: Product Trial Feedback</h2><p class="muted" id="postNote"></p><a id="postLink" class="btn" target="_blank" rel="noopener noreferrer">Open Product Trial Feedback</a></div>
+  <div class="panel step" id="formBox"><h2>Step 3: Confirmation Form</h2><p class="muted" id="formNote"></p>
+    <button class="btn" id="openForm" type="button">Open Confirmation Form</button>
+    <div id="formArea" hidden><div id="frame"></div>
+      <p><a href="https://tally.so/r/EqLKWN" target="_blank" rel="noopener noreferrer">Form not loading? Open it in a new tab</a></p>
+      <p class="muted">The form closes itself after you submit. If it stays open, confirm below.</p>
+      <button class="btn" id="confirmForm" type="button">I have submitted the form</button></div></div>
+  <p id="gatemsg" role="alert"></p>
+  <p class="center"><button class="btn" id="retry" type="button" hidden>Try Again / Fill for Another Participant</button></p>
+</section>
 <div id="app" hidden>
   <nav class="sessionbar" aria-label="Session navigation">
     <button class="ghost" id="back" type="button">&larr; All Sessions</button>
@@ -70,6 +90,141 @@
 <nav><a href="mailto:gssriram9050@gmail.com">Mail</a><a href="https://www.linkedin.com/in/gssriramofficial" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://gssriram.is-a.dev" target="_blank" rel="noopener noreferrer">gssriram.is-a.dev</a></nav>
 <p>© 2026 Sriram G S. All rights reserved.</p></footer>
 <script src="/gsa/2026/december/sessions.js"></script>
+<script>
+/* Product Trial session details: same template and placement map as Product Understanding. */
+(() => {
+  const ref = SESSIONS["product-understanding"];
+  Object.assign(SESSIONS["game-on"], {
+    isLocked: false,
+    title: "Product Trial",
+    sub: "Product Trial",
+    dateLabel: "28 Dec 2026",
+    filePrefix: ref.filePrefix,
+    template: ref.template,
+    locked: {...ref.locked, activity: "Product Trial", initiative: "Product Trial", date: "28 Dec 2026"},
+    summary: [
+      ["Event", "Product Trial"],
+      ["Campus", "Karpagam College of Engineering"],
+      ["Date", "28 Dec 2026"],
+      ["Initiative", "Product Trial"],
+      ["Authorized Signatory", "Sriram G S · GID: 14440"]
+    ],
+    fields: ref.fields
+  });
+})();
+window.DEC_CONFIG = {
+  preSurveyUrl:  "https://producttrialsurvey.geministudentambassador.com/",
+  postSurveyUrl: "https://producttrialfeedback.geministudentambassador.com/",
+  tallyFormId:   "EqLKWN"
+};
+</script>
+<script>
+/* © 2026 Sriram G S. All rights reserved. Unauthorized copying, cloning or redistribution is prohibited. */
+(() => {
+const C = window.DEC_CONFIG || {}, KEY = "gsa-2026-december-pt", $ = id => document.getElementById(id);
+const EMBED = `https://tally.so/embed/${C.tallyFormId}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
+const WIDGET = "https://tally.so/widgets/embed.js";
+let storageOK = true, opened = false;
+const ISSUED = "Your certificate has already been issued.";
+function load(){
+  const s = {pre:false, post:false, form:false, used:false};
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY)) || {}); } catch(e) { storageOK = false; }
+  return s;
+}
+let st = load();
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) { storageOK = false; }
+  return storageOK;
+}
+const state = () => !storageOK ? "gated" : st.used ? "used" : st.pre && st.post && st.form ? "open" : "gated";
+const warn = () => { $("gatemsg").textContent = !storageOK ? "Allow site storage in your browser to continue." : st.used ? ISSUED : "Fill the form first"; };
+
+function draw(){
+  [["pre", true], ["post", st.pre]].forEach(([k, ready]) => {
+    const a = $(k + "Link");
+    if (ready) a.href = C[k + "SurveyUrl"]; else a.removeAttribute("href");
+    a.setAttribute("aria-disabled", String(!ready));
+    $(k + "Note").textContent = st[k] ? "✓ Completed" : ready ? "Open and submit the survey" : "Locked until Step 1";
+    $(k + "Box").classList.toggle("done", st[k]);
+  });
+  const ready = st.pre && st.post;
+  $("formBox").classList.toggle("done", st.form);
+  $("formNote").textContent = st.form ? "✓ Completed" : ready ? "Open the form and submit it" : "Locked until Steps 1 and 2";
+  $("openForm").hidden = st.form || opened;
+  $("openForm").disabled = !ready;
+  $("formArea").hidden = st.form || !opened;
+  $("retry").hidden = !st.used;
+  if (st.form) $("frame").textContent = "";          // collapse and remove the embed
+  $("gatemsg").textContent = !storageOK ? "Allow site storage in your browser to continue."
+    : st.used ? ISSUED
+    : state() === "open" ? "All steps are done. You can download or print once." : "";
+}
+const changed = () => { draw(); if (window.GATE.onchange) window.GATE.onchange(); };
+const mark = k => { st = load(); st[k] = true; save(); changed(); };
+
+function openForm(){
+  if (!(st.pre && st.post)) return warn();
+  opened = true;
+  const f = document.createElement("iframe");
+  Object.entries({"data-tally-src":EMBED, loading:"lazy", width:"100%", height:"679", frameborder:"0",
+    marginheight:"0", marginwidth:"0", title:"Product_Trial-December-2026"}).forEach(([k, v]) => f.setAttribute(k, v));
+  $("frame").append(f);
+  const run = () => window.Tally ? window.Tally.loadEmbeds() : document.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e => e.src = e.dataset.tallySrc);
+  if (window.Tally) run();
+  else {
+    const s = document.createElement("script");
+    s.src = WIDGET; s.onload = run; s.onerror = run; document.body.append(s);
+  }
+  draw();
+}
+
+addEventListener("message", e => {
+  if (e.origin !== "https://tally.so" || typeof e.data !== "string" || !e.data.includes("Tally.FormSubmitted")) return;
+  try { if (JSON.parse(e.data).payload.formId !== C.tallyFormId) return; } catch(x) { return; }
+  if (st.pre && st.post) mark("form");
+});
+
+window.GATE = {
+  state, warn, draw,
+  claim(){                                 // one certificate only, checked again across tabs
+    st = load();
+    if (state() !== "open") { warn(); changed(); return false; }
+    st.used = true;
+    if (!save()) return false;
+    draw(); return true;
+  }
+};
+$("preLink").addEventListener("click", () => mark("pre"));
+$("postLink").addEventListener("click", () => { if (st.pre) mark("post"); });
+$("openForm").onclick = openForm;
+$("confirmForm").onclick = () => { if (opened && st.pre && st.post) mark("form"); };
+$("name").addEventListener("pointerdown", () => { if (state() !== "open") warn(); });
+addEventListener("afterprint", () => { if (st.used) $("printImg").removeAttribute("src"); });
+// Try Again never unlocks: it wipes the gate state and starts over at Step 1.
+$("retry").onclick = () => {
+  try { localStorage.removeItem(KEY); } catch(e) { storageOK = false; return warn(); }
+  location.reload();
+};
+addEventListener("storage", () => {
+  st = load();
+  if (!(st.pre && st.post)) { opened = false; $("frame").textContent = ""; }
+  changed();
+});
+draw();
+})();
+</script>
 <script src="/gsa/assets/generator.js"></script>
+<script>
+document.querySelectorAll("#ambBox [data-copy]").forEach(btn => btn.onclick = () => {
+  const el = document.getElementById(btn.dataset.copy);
+  const done = t => { btn.textContent = t; setTimeout(() => btn.textContent = "Copy", 2000); };
+  const manual = () => {
+    const r = document.createRange(); r.selectNodeContents(el);
+    getSelection().removeAllRanges(); getSelection().addRange(r);
+    done(document.execCommand("copy") ? "Copied" : "Press and hold to copy");
+  };
+  navigator.clipboard ? navigator.clipboard.writeText(el.textContent).then(() => done("Copied"), manual) : manual();
+});
+</script>
 </body>
 </html>
